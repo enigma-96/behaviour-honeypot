@@ -6,26 +6,33 @@ import { Users as UsersIcon, Shield, User } from 'lucide-react';
 export default function Users() {
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [fetchError, setFetchError] = useState('');
     const { theme } = useTheme();
     const isDark = theme === 'dark';
 
     // Theme Variables
-    const bgApp = isDark ? '#0f172a' : '#f1f5f9';
-    const bgPanel = isDark ? '#1e293b' : '#fff';
-    const borderCol = isDark ? '#334155' : '#e2e8f0';
-    const textBrand = isDark ? '#f8fafc' : '#0f172a';
-    const textMuted = isDark ? '#94a3b8' : '#64748b';
-    const bgHeader = isDark ? '#0f172a' : '#f8fafc';
-    const textBase = isDark ? '#cbd5e1' : '#334155';
+    const bgApp = isDark ? '#111827' : '#f1f5f9';
+    const bgPanel = isDark ? '#1f2937' : '#fff';
+    const borderCol = isDark ? '#374151' : '#e2e8f0';
+    const textBrand = isDark ? '#f3f4f6' : '#0f172a';
+    const textMuted = isDark ? '#9ca3af' : '#64748b';
+    const bgHeader = isDark ? '#18212f' : '#f8fafc';
+    const textBase = isDark ? '#d1d5db' : '#334155';
     const shadowClass = isDark ? 'none' : '0 1px 3px rgba(0,0,0,0.06)';
-    const rowHoverBg = isDark ? '#334155' : '#fafbff';
+    const rowHoverBg = isDark ? '#293445' : '#fafbff';
 
     useEffect(() => {
         const fetchUsers = async () => {
             const { data, error } = await supabase
                 .from('profiles').select('*').order('created_at', { ascending: false });
-            if (error) console.error('Error fetching users:', error);
-            else setUsers(data || []);
+            if (error) {
+                console.error('Error fetching users:', error);
+                setFetchError(error.message || 'Unable to load profiles.');
+                setUsers([]);
+            } else {
+                setFetchError('');
+                setUsers(data || []);
+            }
             setLoading(false);
         };
         fetchUsers();
@@ -108,7 +115,12 @@ export default function Users() {
                     </tbody>
                 </table>
                 {loading && <div style={{ padding: '2rem', textAlign: 'center', color: textMuted, transition: 'color 0.3s' }}>Loading users...</div>}
-                {!loading && users.length === 0 && (
+                {!loading && fetchError && (
+                    <div style={{ padding: '2.5rem', textAlign: 'center', color: isDark ? '#fca5a5' : '#b91c1c', fontSize: '0.9rem' }}>
+                        {fetchError}
+                    </div>
+                )}
+                {!loading && !fetchError && users.length === 0 && (
                     <div style={{ padding: '2.5rem', textAlign: 'center', color: textMuted, fontSize: '0.9rem', transition: 'color 0.3s' }}>No users found.</div>
                 )}
             </div>
