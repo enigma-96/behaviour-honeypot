@@ -61,7 +61,8 @@ export function AuthProvider({ children }) {
                 options: {
                     data: {
                         full_name: sanitizedName,
-                    }
+                    },
+                    emailRedirectTo: `${window.location.origin}/login?confirmation=success`,
                 }
             });
 
