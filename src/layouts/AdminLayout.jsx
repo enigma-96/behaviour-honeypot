@@ -53,18 +53,18 @@ export default function AdminLayout({ children }) {
     ];
 
     // Theme Variables
-    const bgApp = isDark ? '#020617' : '#f1f5f9'; // Main content area background (darker slate in dark mode)
-    const bgSidebar = isDark ? '#0f172a' : '#fff'; // Sidebar background
-    const borderCol = isDark ? '#1e293b' : '#e2e8f0'; // Divider borders
-    const textBrand = isDark ? '#f8fafc' : '#0f172a'; // Main headings
-    const textMuted = isDark ? '#94a3b8' : '#64748b'; // Subtext
-    const bgUserBadge = isDark ? '#1e293b' : '#f8fafc'; // User badge
+    const bgApp = isDark ? '#111827' : '#f1f5f9';
+    const bgSidebar = isDark ? '#18212f' : '#fff';
+    const borderCol = isDark ? '#374151' : '#e2e8f0';
+    const textBrand = isDark ? '#f3f4f6' : '#0f172a';
+    const textMuted = isDark ? '#9ca3af' : '#64748b';
+    const bgUserBadge = isDark ? '#1f2937' : '#f8fafc';
     
     // Nav specific
-    const navText = isDark ? '#cbd5e1' : '#475569';
-    const navActiveBg = isDark ? '#1e1b4b' : '#eef2ff'; // Dark indigo for dark mode active
-    const navActiveText = '#818cf8'; // Lighter indigo for dark mode
-    const navHoverBg = isDark ? '#1e293b' : '#f8fafc';
+    const navText = isDark ? '#d1d5db' : '#475569';
+    const navActiveBg = isDark ? '#312e81' : '#eef2ff';
+    const navActiveText = '#c4b5fd';
+    const navHoverBg = isDark ? '#293445' : '#f8fafc';
 
     return (
         <div style={{ display: 'flex', minHeight: '100vh', background: bgApp, fontFamily: "'Inter', -apple-system, sans-serif", transition: 'background-color 0.3s ease' }}>
