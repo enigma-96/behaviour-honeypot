@@ -33,18 +33,92 @@
 
 /* DARK THEME OVERRIDES */
 body.dark-theme .soc-dashboard-container {
-  --soc-bg-main:    #0f172a;
-  --soc-bg-panel:   #1e293b;
-  --soc-bg-card:    #0f172a;
-  --soc-bg-subcard: #1e293b;
-  --soc-border:     #334155;
-  --soc-border-md:  #475569;
+  --soc-bg-main:    #111827;
+  --soc-bg-panel:   #1f2937;
+  --soc-bg-card:    #18212f;
+  --soc-bg-subcard: #293445;
+  --soc-border:     #374151;
+  --soc-border-md:  #4b5563;
 
-  --soc-text-main:  #f8fafc;
-  --soc-text-sub:   #cbd5e1;
-  --soc-text-muted: #94a3b8;
+  --soc-text-main:  #f3f4f6;
+  --soc-text-sub:   #d1d5db;
+  --soc-text-muted: #9ca3af;
 
   --soc-shadow: none;
+}
+
+body.dark-theme .soc-dashboard-container .soc-btn-secondary,
+body.dark-theme .soc-dashboard-container .soc-btn-danger,
+body.dark-theme .soc-dashboard-container .soc-btn-export {
+  background: #1f2937;
+  color: #d1d5db;
+  box-shadow: none;
+}
+
+body.dark-theme .soc-dashboard-container .soc-btn-secondary:hover,
+body.dark-theme .soc-dashboard-container .soc-btn-export:hover {
+  background: #293445;
+  border-color: #4b5563;
+}
+
+body.dark-theme .soc-dashboard-container .soc-btn-danger {
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+body.dark-theme .soc-dashboard-container .soc-btn-danger:hover {
+  background: #3f1d25;
+  border-color: #991b1b;
+}
+
+body.dark-theme .soc-dashboard-container .soc-input,
+body.dark-theme .soc-dashboard-container .soc-select {
+  background: #18212f;
+  color: #f3f4f6;
+  color-scheme: dark;
+}
+
+body.dark-theme .soc-dashboard-container .soc-table tr:hover td {
+  background: #293445;
+}
+
+body.dark-theme .soc-dashboard-container .soc-mono-text {
+  background: #18212f;
+  color: #d1d5db;
+}
+
+body.dark-theme .soc-dashboard-container .soc-modal-content {
+  background: #1f2937;
+  color: #f3f4f6;
+  box-shadow: 0 20px 48px rgba(0,0,0,0.45);
+}
+
+body.dark-theme .soc-dashboard-container .soc-export-bar {
+  background: #18212f;
+}
+
+body.dark-theme .soc-dashboard-container .soc-badge-critical {
+  background: #3f1d25;
+  color: #fca5a5;
+  border-color: #7f1d1d;
+}
+
+body.dark-theme .soc-dashboard-container .soc-badge-error {
+  background: #3b2a12;
+  color: #fcd34d;
+  border-color: #78350f;
+}
+
+body.dark-theme .soc-dashboard-container .soc-badge-warning {
+  background: #3b3212;
+  color: #fde68a;
+  border-color: #854d0e;
+}
+
+body.dark-theme .soc-dashboard-container .soc-badge-info {
+  background: #172554;
+  color: #bfdbfe;
+  border-color: #1e40af;
 }
 
 /* ── Base Container ─────────────────────────────────────────────────────── */
