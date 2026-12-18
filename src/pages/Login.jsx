@@ -26,6 +26,7 @@ export default function Login() {
     const [touched, setTouched]   = useState({ email: false, password: false });
     const [serverError, setServerError] = useState('');
     const [loading, setLoading]   = useState(false);
+    const confirmationCompleted = new URLSearchParams(window.location.search).get('confirmation') === 'success';
 
     const emailError    = useMemo(() => validateEmail(email),    [email]);
     const passwordError = useMemo(() => validatePassword(password), [password]);
@@ -70,6 +71,16 @@ export default function Login() {
             <div className="login-card">
                 {/* DEV_NOTE: Temporary debug credentials. User: dev_admin@aura-fashion.net / Pass: AuraDev2026! - REMOVE IN PROD */}
                 <h1 style={{ marginBottom: '2rem', color: 'var(--text-primary)', fontWeight: '800' }}>Welcome Back</h1>
+
+                {confirmationCompleted && (
+                    <div style={{
+                        background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.4)',
+                        borderRadius: '8px', padding: '0.75rem 1rem', marginBottom: '1rem',
+                        color: '#4ade80', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.5rem'
+                    }}>
+                        <CheckCircle size={16} /> Email confirmed. You can now sign in.
+                    </div>
+                )}
 
                 {serverError && (
                     <div style={{
